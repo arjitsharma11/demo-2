@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Shiv Book Depot | Ghaziabad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ed1c24; --dark: #232f3e; --bg: #f6f6f6; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; }
+        body { background: var(--bg); }
+
+        /* Navigation */
+        nav { background: var(--dark); color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top:0; z-index:100; }
+        .logo { font-weight: bold; font-size: 1.5rem; color: var(--primary); }
+        
+        /* Search Section */
+        .search-area { background: white; padding: 20px; text-align: center; border-bottom: 1px solid #ddd; }
+        #searchInput { width: 60%; padding: 12px; border: 1px solid #ccc; border-radius: 5px 0 0 5px; outline: none; }
+        .search-btn { padding: 12px 20px; background: var(--primary); color: white; border: none; border-radius: 0 5px 5px 0; cursor: pointer; }
+
+        /* Product Grid */
+        .container { padding: 40px 5%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 15px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        /* Images Fix: Using reliable static sources */
+        .card img { width: 100%; height: 250px; object-fit: contain; margin-bottom: 15px; border-bottom: 1px solid #eee; }
+        .card h3 { font-size: 14px; color: #333; margin-bottom: 10px; height: 40px; overflow: hidden; }
+        .price { color: #b12704; font-weight: bold; font-size: 18px; margin-bottom: 10px; }
+        
+        .wa-btn { background: #25D366; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+        /* Map Section */
+        .map-section { padding: 40px 5%; background: white; text-align: center; }
+        .map-section h2 { color: var(--dark); margin-bottom: 20px; }
+        .map-box { border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 2px solid #ddd; }
+
+        footer { background: var(--dark); color: white; text-align: center; padding: 20px; margin-top: 30px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SHREE SHIV BOOKS</div>
+        <div style="color:white; font-size: 12px;">Avantika, Ghaziabad</div>
+    </nav>
+
+    <div class="search-area">
+        <input type="text" id="searchInput" placeholder="Search for NCERT, RD Sharma, Class 11...">
+        <button class="search-btn" onclick="search()">Search</button>
+    </div>
+
+    <div class="container">
+        <h2 style="margin-bottom: 20px; border-left: 5px solid var(--primary); padding-left: 10px;">Mathematics Collection</h2>
+        <div class="grid" id="bookGrid">
+            
+            <div class="card" data-name="RD Sharma Class 11">
+                <img src="https://m.media-amazon.com/images/I/91M8lXvHqHL._AC_UF1000,1000_QL80_.jpg" alt="RD 11">
+                <h3>RD Sharma - Class 11 Maths</h3>
+                <p class="price">₹650</p>
+                <button class="wa-btn" onclick="order('RD Sharma 11')">WhatsApp Order</button>
+            </div>
+
+            <div class="card" data-name="RD Sharma Class 10">
+                <img src="https://m.media-amazon.com/images/I/81Mue7mR1pL._AC_UF1000,1000_QL80_.jpg" alt="RD 10">
+                <h3>RD Sharma - Class 10 Maths</h3>
+                <p class="price">₹595</p>
+                <button class="wa-btn" onclick="order('RD Sharma 10')">WhatsApp Order</button>
+            </div>
+
+            <div class="card" data-name="NCERT Class 8">
+                <img src="https://m.media-amazon.com/images/I/81p-76vH+VL._AC_UF1000,1000_QL80_.jpg" alt="NCERT 8">
+                <h3>NCERT Mathematics - Class 8</h3>
+                <p class="price">₹65</p>
+                <button class="wa-btn" onclick="order('NCERT 8')">WhatsApp Order</button>
+            </div>
+
+            <div class="card" data-name="NCERT Class 6">
+                <img src="https://m.media-amazon.com/images/I/51r2XGId-BL._AC_UF1000,1000_QL80_.jpg" alt="NCERT 6">
+                <h3>NCERT Mathematics - Class 6</h3>
+                <p class="price">₹60</p>
+                <button class="wa-btn" onclick="order('NCERT 6')">WhatsApp Order</button>
+            </div>
+
+        </div>
+    </div>
+
+    <section class="map-section">
+        <h2>📍 Hamari Location</h2>
+        <p style="margin-bottom: 15px;">Sheoran Residency, Avantika, Ghaziabad</p>
+        <div class="map-box">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.5615712173163!2d77.46654067529065!3d28.67283738289873!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf2130e5446f7%3A0x6a05e557f9a27c0e!2sAvantika%2C%20Ghaziabad%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1709500000000!5m2!1sen!2sin" 
+                width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Shree Shiv Book Depot | Designed by Arjit Sharma</p>
+    </footer>
+
+    <script>
+        function search() {
+            let filter = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+            for (let i = 0; i < cards.length; i++) {
+                let name = cards[i].getAttribute('data-name').toLowerCase();
